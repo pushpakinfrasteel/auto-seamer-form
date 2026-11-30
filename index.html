@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html>
+<head>
+<base target="_top">
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f2f4f8;
+    margin: 0;
+    padding: 0 0 40px;
+    color: #23272f;
+  }
+  .app-header {
+    background: linear-gradient(135deg, #1f3864, #2e5395);
+    color: #fff;
+    padding: 18px 20px 16px;
+    text-align: center;
+  }
+  .app-header .company-name {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+  }
+  .app-header h1 {
+    display: inline-block;
+    margin: 8px 0 0;
+    padding: 6px 16px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #4a3b00;
+    background: linear-gradient(135deg, #fff3cd, #ffe58f 50%, #ffd166);
+    border-radius: 20px;
+  }
+
+  .container { max-width: 620px; margin: -12px auto 0; padding: 0 16px; }
+
+  @media (min-width: 760px) {
+    .container { max-width: 900px; }
+    .form-row { grid-template-columns: 1fr 1fr; gap: 0 24px; }
+    .card { padding: 16px 26px 8px; }
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    padding: 14px 18px 6px;
+    margin-bottom: 12px;
+  }
+  .card h2 {
+    font-size: 14px;
+    color: #1f3864;
+    margin: 0 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #e7ecf5;
+  }
+  .card h2.centered {
+    text-align: center;
+    font-size: 17px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0 12px;
+  }
+
+  label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #3a3f4b;
+    margin-top: 8px;
+    margin-bottom: 3px;
+  }
+  input[type="text"], input[type="number"], input[type="email"], input[type="tel"] {
+    width: 100%;
+    padding: 7px 10px;
+    font-size: 13.5px;
+    border: 1px solid #d3d8e2;
+    border-radius: 6px;
+    background: #fbfcfe;
+  }
+  select {
+    width: 100%;
+    padding: 7px 10px;
+    font-size: 12.5px;
+    border: 1px solid #d3d8e2;
+    border-radius: 6px;
+    background: #fbfcfe;
+  }
+  input:focus, select:focus {
+    outline: none;
+    border-color: #2e5395;
+    box-shadow: 0 0 0 3px rgba(46,83,149,0.12);
+  }
+
+  .note {
+    background: #fff7e6;
+    border-left: 4px solid #e6a700;
+    padding: 8px 12px;
+    margin-top: 8px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    border-radius: 4px;
+  }
+  .note b { color: #7a5200; }
+
+  .calc {
+    padding: 8px 12px;
+    margin-top: 8px;
+    font-size: 13px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+  .calc-green {
+    background: #e9f3ea;
+    border-left: 4px solid #2e8b47;
+    color: #1f5c30;
+  }
+  .calc-navy {
+    background: #1f3864;
+    border-left: 4px solid #ffd166;
+    color: #ffffff;
+  }
+
+  .hidden { display: none; }
+
+  .tnc-list { list-style: none; margin: 0; padding: 0; }
+  .tnc-list li {
+    background: #fbfcfe;
+    border: 1px solid #e7ecf5;
+    border-radius: 6px;
+    padding: 9px 12px;
+    margin-bottom: 6px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .tnc-list b { color: #b32424; }
+
+  .tnc-accept {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 14px;
+    font-size: 14px;
+    font-style: italic;
+    font-weight: 500;
+    color: #55606e;
+  }
+  .tnc-accept input { width: auto; margin-top: 3px; transform: scale(1.15); }
+  .required { color: #d32f2f; }
+
+  .deposit-confirm {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    background: #fdeaea;
+    border-left: 4px solid #d32f2f;
+    padding: 8px 10px;
+    border-radius: 4px;
+  }
+  .deposit-confirm input { width: auto; margin-top: 3px; transform: scale(1.15); }
+
+  .map-link { font-size: 12px; font-weight: 500; }
+  .map-link a { color: #2e5395; }
+
+  .summary-card dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 10px;
+    margin: 0;
+    font-size: 13.5px;
+  }
+  .summary-card dt { color: #6b7280; font-weight: 600; }
+  .summary-card dd { margin: 0; font-weight: 600; }
+  .summary-card h3 {
+    font-size: 13px;
+    color: #1f3864;
+    margin: 14px 0 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  .review-actions { display: flex; gap: 10px; margin: 16px 0 4px; }
+  .review-actions button { margin: 0; }
+  .btn-secondary {
+    background: #eceff3 !important;
+    color: #1f3864 !important;
+  }
+  .btn-secondary:hover { background: #dde2ea !important; }
+
+  button {
+    width: 100%;
+    background: #1f3864;
+    color: #fff;
+    border: none;
+    padding: 13px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 8px;
+    margin: 16px 0 4px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  button:hover { background: #16264a; }
+  button:disabled { background: #a7adb8; cursor: not-allowed; }
+
+  #successBox {
+    text-align: center;
+    background: #e9f3ea;
+    border: 1px solid #bfe3c5;
+    color: #1f5c30;
+    padding: 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+
+<div class="app-header">
+  <div class="company-name">Pushpak Infra Pvt. Ltd.</div>
+  <h1>Auto Seamer Requisition Form</h1>
+</div>
+
+<div class="container" id="formSection">
+  <form id="reqForm">
+
+    <!-- Company & Contact -->
+    <div class="card">
+      <h2 class="centered">Company &amp; Contact Details</h2>
+
+      <label>Company Name <span class="required">*</span></label>
+      <input type="text" id="companyName" required>
+
+      <div class="form-row">
+        <div>
+          <label>Site Address <span class="required">*</span></label>
+          <input type="text" id="siteAddress" required>
+        </div>
+        <div>
+          <label>Pin Code</label>
+          <input type="text" id="pinCode" pattern="[0-9]{6}" maxlength="6">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div>
+          <label>Contact Person Name <span class="required">*</span></label>
+          <input type="text" id="contactName" required>
+        </div>
+        <div>
+          <label>Contact Person Phone <span class="required">*</span></label>
+          <input type="tel" id="contactPhone" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div>
+          <label>Contact Person Email</label>
+          <input type="email" id="contactEmail">
+          <div class="map-link" style="margin-top:4px;">Please enter a valid email address to receive an email confirmation of your submission.</div>
+        </div>
+        <div>
+          <label>PISPL Contact Person Name <span class="required">*</span></label>
+          <input type="text" id="pisplContactName" required>
+        </div>
+      </div>
+    </div>
+
+    <!-- Installation -->
+    <div class="card">
+      <h2>Installation Details</h2>
+
+      <label>Installation Scope <span class="required">*</span></label>
+      <select id="installationScope" required>
+        <option value="">-- Select --</option>
+        <option value="Client">Client</option>
+        <option value="PISPL">PISPL</option>
+      </select>
+      <div id="depositBlock" class="hidden">
+        <div class="note">
+          <b>Note:</b> A mandatory deposit of ₹3,00,000 is required for the Auto Seamer.
+        </div>
+        <label class="deposit-confirm">
+          <input type="checkbox" id="depositOk">
+          <span>I confirm I will pay the mandatory ₹3,00,000 deposit <span class="required">*</span></span>
+        </label>
+      </div>
+
+      <label>Total Qty (in Sqm) <span class="required">*</span></label>
+      <input type="number" id="sqm" min="1" required>
+      <div id="daysCalc" class="calc calc-navy hidden"></div>
+    </div>
+
+    <!-- Transport -->
+    <div class="card">
+      <h2>Transport Details</h2>
+
+      <label>Transport Scope <span class="required">*</span></label>
+      <div class="note">
+        <b>Note:</b> A minimum charge of ₹5,000 applies for distances up to
+        50 km; beyond that, the charge is calculated at ₹100 per km.
+      </div>
+      <select id="transportScope" required style="margin-top:8px;">
+        <option value="">-- Select --</option>
+        <option value="Client">Client</option>
+        <option value="PISPL">PISPL</option>
+      </select>
+
+      <div id="distanceBlock" class="hidden">
+        <label>Total Distance – 2 Way (Km)</label>
+        <input type="number" id="distanceKm" min="1" placeholder="Enter distance in Km">
+        <div class="map-link">
+          Distance will be calculated from Pushpak Infra Steel Plant, Sawardari
+          (Plot No. A-33, Chakan Industrial Area, MIDC Phase 2, Khalumbre–Sawardari
+          Gaon, Taluka Khed, Dist. Pune – 410501, opp. Hyundai Company &amp; near
+          Mitsuba Company) to the site and back.
+          <a href="https://www.google.com/maps/search/?api=1&query=Pushpak+Infra+Steel+Plant+Sawardari+Plot+no+A+33+Chakan+Industrial+Area+MIDC+Phase+2+Khalumbre+Sawardari+Gaon+Taluka+Khed+Dist+Pune+410501" target="_blank" rel="noopener">View plant location on map ↗</a>
+        </div>
+        <div id="transportCalc" class="calc calc-green hidden"></div>
+      </div>
+    </div>
+
+    <!-- Technician -->
+    <div class="card">
+      <h2>Technician Requirement</h2>
+
+      <label>Do You Require a Technician for Guidance? <span class="required">*</span></label>
+      <select id="technicianRequired" required>
+        <option value="">-- Select --</option>
+        <option value="Yes">Yes</option>
+        <option value="No">No</option>
+      </select>
+      <div id="technicianNote" class="note hidden">
+        Technician visit charge of ₹5,000 per day shall be payable by the
+        client. All travelling, food, accommodation, and other related
+        expenses shall be paid by the client in addition to the above
+        Technician Visit charges.
+      </div>
+    </div>
+
+    <!-- T&C -->
+    <div class="card">
+      <h2 style="font-size:17px;">Terms &amp; Conditions <span class="required">*</span></h2>
+      <ul class="tnc-list">
+        <li><b>1.</b> A rent of ₹2,500/- per day will be charged for any delay beyond the Allocated Days.</li>
+        <li><b>2.</b> Please check the condition of the Auto Seamer machine before receiving it; any damage to the machine will have its repair charges deducted from the deposit.</li>
+        <li><b>3.</b> Once the deposit is received, the Auto Seamer will be handed over within 5–15 days.</li>
+      </ul>
+      <label class="tnc-accept">
+        <input type="checkbox" id="tncAccepted" required>
+        <span>I have read and agree to the Terms &amp; Conditions <span class="required">*</span></span>
+      </label>
+    </div>
+
+    <button type="submit" id="submitBtn">Review Request</button>
+  </form>
+</div>
+
+<!-- Review / Summary before final submit -->
+<div class="container">
+  <div id="reviewSection" class="card hidden">
+    <h2 class="centered">Review Your Request</h2>
+    <div id="reviewContent" class="summary-card"></div>
+    <div class="review-actions">
+      <button type="button" id="editBtn" class="btn-secondary">← Edit</button>
+      <button type="button" id="confirmBtn">Confirm &amp; Submit</button>
+    </div>
+  </div>
+
+  <div id="successBox" class="hidden">
+    <div>✔ Submitted successfully. Thank you!</div>
+    <div id="successSummary" class="summary-card" style="text-align:left; margin-top:14px;"></div>
+  </div>
+</div>
+
+<script>
+  // The form page is hosted on GitHub Pages. Submissions go to the Apps Script web app below (doPost).
+  // Inside Google's own page (old link) it still uses google.script.run.
+  const API = 'https://script.google.com/macros/s/AKfycbzmjoSFomnGT42xDhl3yT5Wm-gkswQnY368K6iwMQYE3MwJxe8j12NU5tRNHfUyxQ90mA/exec';
+  function sendForm(data, ok, fail) {
+    if (typeof google !== 'undefined' && google.script && google.script.run) {
+      google.script.run.withSuccessHandler(ok).withFailureHandler(fail).submitForm(data);
+      return;
+    }
+    fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ data: data }) })
+      .then(function (r) { return r.json(); })
+      .then(function (r) { if (r.error) throw new Error(r.error); ok(r); })
+      .catch(fail);
+  }
+</script>
+<script>
+  const $ = (id) => document.getElementById(id);
+
+  // Days Allocated: ceil(sqm / 500), matches the reference table exactly
+  function calcDays(sqm) { return Math.ceil(sqm / 500); }
+
+  // Transport: Rs.100/km (2-way distance), floor of Rs.5000
+  function calcTransport(km) { return Math.max(km * 100, 5000); }
+
+  $('installationScope').addEventListener('change', function () {
+    const isClient = this.value === 'Client';
+    $('depositBlock').classList.toggle('hidden', !isClient);
+    $('depositOk').required = isClient;
+    if (!isClient) $('depositOk').checked = false;
+  });
+
+  $('sqm').addEventListener('input', function () {
+    const sqm = parseFloat(this.value);
+    if (sqm > 0) {
+      $('daysCalc').textContent = 'Allocated Days: ' + calcDays(sqm) + ' Day(s)';
+      $('daysCalc').classList.remove('hidden');
+    } else {
+      $('daysCalc').classList.add('hidden');
+    }
+  });
+
+  $('transportScope').addEventListener('change', function () {
+    const isClient = this.value === 'Client';
+    $('distanceBlock').classList.toggle('hidden', !isClient);
+    if (!isClient) { $('distanceKm').value = ''; $('transportCalc').classList.add('hidden'); }
+  });
+
+  $('distanceKm').addEventListener('input', function () {
+    const km = parseFloat(this.value);
+    if (km > 0) {
+      const amt = calcTransport(km);
+      $('transportCalc').textContent = 'Chargeable Transport: ₹' + amt.toLocaleString('en-IN') + '/-';
+      $('transportCalc').classList.remove('hidden');
+    } else {
+      $('transportCalc').classList.add('hidden');
+    }
+  });
+
+  $('technicianRequired').addEventListener('change', function () {
+    $('technicianNote').classList.toggle('hidden', this.value !== 'Yes');
+  });
+
+  function buildPayload() {
+    const sqm = parseFloat($('sqm').value) || 0;
+    const km = parseFloat($('distanceKm').value) || 0;
+    return {
+      companyName: $('companyName').value,
+      siteAddress: $('siteAddress').value,
+      pinCode: $('pinCode').value,
+      contactName: $('contactName').value,
+      contactPhone: $('contactPhone').value,
+      contactEmail: $('contactEmail').value,
+      pisplContactName: $('pisplContactName').value,
+      installationScope: $('installationScope').value,
+      depositOk: $('depositOk').checked ? 'Yes' : ($('installationScope').value === 'Client' ? 'No' : ''),
+      sqm: sqm,
+      allocatedDays: sqm > 0 ? calcDays(sqm) : '',
+      transportScope: $('transportScope').value,
+      distanceKm: km,
+      chargeableTransport: km > 0 ? calcTransport(km) : '',
+      technicianRequired: $('technicianRequired').value,
+      tncAccepted: $('tncAccepted').checked,
+    };
+  }
+
+  function row(label, value) {
+    if (value === '' || value === undefined || value === null) return '';
+    return '<dt>' + label + '</dt><dd>' + value + '</dd>';
+  }
+
+  function buildSummaryHTML(p) {
+    let html = '<h3>Company &amp; Contact</h3><dl>';
+    html += row('Company Name', p.companyName);
+    html += row('Site Address', p.siteAddress);
+    html += row('Pin Code', p.pinCode);
+    html += row('Contact Person', p.contactName);
+    html += row('Phone', p.contactPhone);
+    html += row('Email', p.contactEmail);
+    html += row('PISPL Contact', p.pisplContactName);
+    html += '</dl>';
+
+    html += '<h3>Installation</h3><dl>';
+    html += row('Installation Scope', p.installationScope);
+    if (p.installationScope === 'Client') html += row('Deposit Confirmed', p.depositOk);
+    html += row('Total Qty (Sqm)', p.sqm);
+    html += row('Allocated Days', p.allocatedDays + ' Day(s)');
+    html += '</dl>';
+
+    html += '<h3>Transport</h3><dl>';
+    html += row('Transport Scope', p.transportScope);
+    if (p.transportScope === 'Client') {
+      html += row('Distance (2-way km)', p.distanceKm);
+      html += row('Chargeable Transport', '₹' + Number(p.chargeableTransport).toLocaleString('en-IN') + '/-');
+    }
+    html += '</dl>';
+
+    html += '<h3>Technician</h3><dl>';
+    html += row('Technician Required', p.technicianRequired);
+    html += '</dl>';
+
+    return html;
+  }
+
+  let currentPayload = null;
+
+  $('reqForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!this.reportValidity()) return;
+    currentPayload = buildPayload();
+    $('reviewContent').innerHTML = buildSummaryHTML(currentPayload);
+    $('formSection').classList.add('hidden');
+    $('reviewSection').classList.remove('hidden');
+    window.scrollTo(0, 0);
+  });
+
+  $('editBtn').addEventListener('click', function () {
+    $('reviewSection').classList.add('hidden');
+    $('formSection').classList.remove('hidden');
+    window.scrollTo(0, 0);
+  });
+
+  $('confirmBtn').addEventListener('click', function () {
+    $('confirmBtn').disabled = true;
+    $('confirmBtn').textContent = 'Submitting...';
+
+    sendForm(currentPayload,
+      function () {
+        $('reviewSection').classList.add('hidden');
+        $('successSummary').innerHTML = buildSummaryHTML(currentPayload);
+        $('successBox').classList.remove('hidden');
+        window.scrollTo(0, 0);
+      },
+      function (err) {
+        alert('Error submitting form: ' + err.message);
+        $('confirmBtn').disabled = false;
+        $('confirmBtn').textContent = 'Confirm & Submit';
+      });
+  });
+</script>
+</body>
+</html>
